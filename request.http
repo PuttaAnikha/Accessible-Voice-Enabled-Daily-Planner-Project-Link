@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:5000/api
+@token = {{login.response.body.token}}
+
+### Register a new user
+# @name register
+POST {{http://localhost:5000/api}}/auth/register
+Content-Type: application/json
+
+{
+    "username": "testuser",
+    "email": "test@example.com",
+    "password": "password123"
+}
+
+### Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "loginIdentifier": "test@example.com",
+    "password": "password123"
+}
+
+### Get all tasks
+GET {{baseUrl}}/tasks
+x-auth-token: {{token}}
+
+### Create a new task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+x-auth-token: {{token}}
+
+{
+    "title": "Buy groceries"
+}
+
+### Get Analytics Stats
+GET {{baseUrl}}/tasks/analytics/stats
+x-auth-token: {{token}}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Daily Planner - Login</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+  <div class="theme-controls" aria-label="Accessibility Controls">
+    <button id="highContrastToggle" class="icon-btn" aria-label="Toggle High Contrast Mode" title="Toggle High Contrast Mode">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2v20"></path></svg>
+    </button>
+    <button id="largeFontToggle" class="icon-btn" aria-label="Toggle Large Fonts" title="Toggle Large Fonts">
+      <span class="font-icon">aA</span>
+    </button>
+  </div>
+
+  <main class="auth-container card glassmorphism" aria-labelledby="form-title">
+    <div class="auth-tabs" role="tablist">
+      <button id="tab-login" class="tab-btn active" role="tab" aria-selected="true" aria-controls="login-form">Login</button>
+      <button id="tab-register" class="tab-btn" role="tab" aria-selected="false" aria-controls="register-form">Register</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="login-form" class="auth-form active" role="tabpanel" aria-labelledby="tab-login">
+      <h1 id="form-title">Welcome Back</h1>
+      <p class="subtitle">Log in to manage your day easily.</p>
+      
+      <div id="login-error" class="error-msg" role="alert" aria-live="assertive" hidden></div>
+
+      <div class="input-group">
+        <label for="login-identifier">Username or Email</label>
+        <input type="text" id="login-identifier" name="loginIdentifier" required aria-required="true" autocomplete="username">
+      </div>
+      
+      <div class="input-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" name="password" required aria-required="true" autocomplete="current-password">
+      </div>
+
+      <div class="form-actions row-between">
+        <div class="checkbox-group">
+          <input type="checkbox" id="remember-me">
+          <label for="remember-me">Remember Me</label>
+        </div>
+        <a href="#" class="forgot-pwd-link">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="btn primary full-width">Sign In</button>
+    </form>
+
+    <!-- Register Form -->
+    <form id="register-form" class="auth-form" role="tabpanel" aria-labelledby="tab-register" hidden>
+      <h1>Create Account</h1>
+      <p class="subtitle">Start organizing your life today.</p>
+      
+      <div id="register-error" class="error-msg" role="alert" aria-live="assertive" hidden></div>
+
+      <div class="input-group">
+        <label for="register-username">Username</label>
+        <input type="text" id="register-username" name="username" required aria-required="true" autocomplete="username">
+      </div>
+
+      <div class="input-group">
+        <label for="register-email">Email</label>
+        <input type="email" id="register-email" name="email" required aria-required="true" autocomplete="email">
+      </div>
+      
+      <div class="input-group">
+        <label for="register-password">Password</label>
+        <input type="password" id="register-password" name="password" required aria-required="true" autocomplete="new-password">
+      </div>
+
+      <button type="submit" class="btn primary full-width">Sign Up</button>
+    </form>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
